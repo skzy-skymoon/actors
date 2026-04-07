@@ -1,0 +1,17 @@
+{
+  "sceneId": "your_scene_id",
+  "name": "场景名称",
+  "defaultParticipatingCharacterIds": ["role_a", "role_b"],
+  "phases": [
+    {
+      "id": "phase_1",
+      "name": "阶段一",
+      "primaryCharacterId": "role_a"
+    },
+    {
+      "id": "phase_2",
+      "name": "阶段二",
+      "primaryCharacterId": "role_b"
+    }
+  ]
+}

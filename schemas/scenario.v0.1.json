@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://spec.actors.dev/schemas/scenario/v0.3.json",
+  "title": "ACTORS Scenario",
+  "description": "ACTORS 场景包元数据定义（v0.3）",
+  "type": "object",
+  "required": ["sceneId", "name"],
+  "properties": {
+    "sceneId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_-]*$",
+      "description": "场景唯一标识"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "显示名称"
+    },
+    "defaultParticipatingCharacterIds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_-]*$"
+      },
+      "description": "默认参与角色列表（首项为初始活跃角色）"
+    },
+    "phases": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/phase"
+      },
+      "description": "阶段定义列表"
+    }
+  },
+  "$defs": {
+    "phase": {
+      "type": "object",
+      "required": ["id", "name"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "阶段唯一标识"
+        },
+        "name": {
+          "type": "string",
+          "description": "阶段显示名称"
+        },
+        "primaryCharacterId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_-]*$",
+          "description": "该阶段的主责角色"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,12 @@
+[
+  {
+    "id": "role_a",
+    "name": "角色A名称",
+    "description": "一句话描述"
+  },
+  {
+    "id": "role_b",
+    "name": "角色B名称",
+    "description": "一句话描述"
+  }
+]

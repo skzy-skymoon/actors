@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://spec.actors.dev/schemas/manifest/v0.1.json",
+  "title": "ARP Manifest",
+  "description": "ARP (Agent Role Package) 分发清单定义",
+  "type": "object",
+  "required": ["arpVersion", "roleId", "name", "description"],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "format": "uri",
+      "description": "JSON Schema URI"
+    },
+    "arpVersion": {
+      "type": "string",
+      "enum": ["1.0"],
+      "description": "ARP 包格式版本"
+    },
+    "roleId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_-]*$",
+      "description": "角色唯一标识"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "角色显示名称"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "description": "角色简短描述"
+    },
+    "displayNames": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "用户可称呼的名字列表"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+",
+      "description": "语义化版本号"
+    },
+    "supportedScenarioIds": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "本角色官方适配的场景 ID 列表"
+    },
+    "creator": {
+      "type": "object",
+      "required": ["id", "publicKeyId"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "创作者平台账号 ID"
+        },
+        "publicKeyId": {
+          "type": "string",
+          "description": "创作者公钥 ID"
+        }
+      }
+    },
+    "platform": {
+      "type": "object",
+      "required": ["id", "publicKeyId"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "平台标识"
+        },
+        "publicKeyId": {
+          "type": "string",
+          "description": "平台公钥 ID"
+        }
+      }
+    },
+    "pricing": {
+      "type": "object",
+      "required": ["isEncrypted"],
+      "properties": {
+        "isEncrypted": {
+          "type": "boolean",
+          "description": "是否付费加密"
+        },
+        "price": {
+          "type": "number",
+          "minimum": 0,
+          "description": "定价（0 = 免费）"
+        },
+        "currency": {
+          "type": "string",
+          "description": "货币单位"
+        }
+      }
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "创建时间（ISO8601）"
+    },
+    "auditedAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "平台审核通过时间（ISO8601）"
+    },
+    "crypto": {
+      "type": "object",
+      "properties": {
+        "signatureAlgorithm": {
+          "type": "string",
+          "enum": ["ECDSA-P256", "Ed25519"],
+          "default": "ECDSA-P256"
+        },
+        "hashAlgorithm": {
+          "type": "string",
+          "enum": ["SHA-256", "SHA-384", "SHA-512"],
+          "default": "SHA-256"
+        }
+      }
+    }
+  }
+}
